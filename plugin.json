@@ -1,0 +1,25 @@
+{
+    "name": "contensio/plugin-faq",
+    "label": "FAQ Manager",
+    "description": "Create FAQ sets with grouped Q&A items. Accordion display. Embed any FAQ set on any page, post, or widget area with one line.",
+    "author": "Contensio",
+    "author_url": "https://contensio.com",
+    "version": "1.0.0",
+    "provider": "Contensio\\Faq\\FaqServiceProvider",
+    "autoload": {
+        "psr-4": {
+            "Contensio\\Faq\\": "src/"
+        }
+    },
+    "requires": {
+        "cms": "^2.0"
+    },
+    "menu": {
+        "placement": "tools",
+        "label": "FAQ",
+        "icon": "bi-question-circle",
+        "route": "faq.index",
+        "permission": "plugins.configure"
+    },
+    "removable": true
+}
