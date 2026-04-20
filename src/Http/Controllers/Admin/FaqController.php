@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FAQ Manager — Contensio plugin.
+ * FAQ Manager - Contensio plugin.
  * https://contensio.com
  *
  * @copyright   Copyright (c) 2026 Iosif Gabriel Chimilevschi
@@ -24,12 +24,12 @@ class FaqController extends Controller
             ->orderBy('title')
             ->get();
 
-        return view('faq::admin.index', compact('sets'));
+        return view('contensio-faq::admin.index', compact('sets'));
     }
 
     public function create()
     {
-        return view('faq::admin.form', ['faqSet' => null]);
+        return view('contensio-faq::admin.form', ['faqSet' => null]);
     }
 
     public function store(Request $request)
@@ -45,14 +45,14 @@ class FaqController extends Controller
 
         $this->syncItems($set, $data['items']);
 
-        return redirect()->route('faq.index')->with('success', 'FAQ set created.');
+        return redirect()->route('contensio-faq.index')->with('success', 'FAQ set created.');
     }
 
     public function edit(int $id)
     {
         $faqSet = FaqSet::with('items')->findOrFail($id);
 
-        return view('faq::admin.form', compact('faqSet'));
+        return view('contensio-faq::admin.form', compact('faqSet'));
     }
 
     public function update(Request $request, int $id)
@@ -60,7 +60,6 @@ class FaqController extends Controller
         $faqSet = FaqSet::findOrFail($id);
         $data   = $this->validated($request);
 
-        // Regenerate slug only if title changed
         $slug = $faqSet->title !== $data['title']
             ? FaqSet::generateSlug($data['title'], $faqSet->id)
             : $faqSet->slug;
@@ -74,17 +73,19 @@ class FaqController extends Controller
 
         $this->syncItems($faqSet, $data['items']);
 
-        return redirect()->route('faq.index')->with('success', 'FAQ set updated.');
+        return redirect()->route('contensio-faq.index')->with('success', 'FAQ set updated.');
     }
 
     public function destroy(int $id)
     {
-        FaqSet::findOrFail($id)->delete(); // items cascade via FK
+        $set = FaqSet::findOrFail($id);
+        $set->items()->delete(); // delete items first (no FK cascade in shared table)
+        $set->delete();
 
         return back()->with('success', 'FAQ set deleted.');
     }
 
-    // ── Private helpers ───────────────────────────────────────────────────────
+    /* ── Private helpers ────────────────────────────────────────────────── */
 
     private function validated(Request $request): array
     {

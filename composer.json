@@ -1,6 +1,6 @@
 {
     "name": "contensio/plugin-faq",
-    "description": "FAQ Manager for Contensio — grouped Q&A sets with accordion display. Embeddable on any page.",
+    "description": "FAQ Manager for Contensio - grouped Q&A sets with accordion display. Embeddable on any page.",
     "type": "library",
     "license": "AGPL-3.0-or-later",
     "keywords": ["contensio", "plugin", "faq", "accordion", "q&a"],

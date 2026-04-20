@@ -10,7 +10,7 @@
             <h1 class="text-2xl font-bold text-gray-900">FAQ Manager</h1>
             <p class="mt-1 text-gray-500">Create and manage groups of frequently asked questions.</p>
         </div>
-        <a href="{{ route('faq.create') }}"
+        <a href="{{ route('contensio-faq.create') }}"
            class="inline-flex items-center gap-2 bg-ember-500 hover:bg-ember-600 text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors">
             <i class="bi bi-plus-lg"></i>
             New FAQ set
@@ -28,7 +28,7 @@
         <i class="bi bi-question-circle text-4xl mb-3 block"></i>
         <p class="text-lg font-medium text-gray-500">No FAQ sets yet</p>
         <p class="text-sm mt-1 mb-5">Create your first FAQ set and embed it anywhere on your site.</p>
-        <a href="{{ route('faq.create') }}"
+        <a href="{{ route('contensio-faq.create') }}"
            class="inline-flex items-center gap-2 bg-ember-500 hover:bg-ember-600 text-white font-semibold text-sm px-4 py-2 rounded-lg transition-colors">
             <i class="bi bi-plus-lg"></i> Create an FAQ set
         </a>
@@ -57,15 +57,15 @@
                         {{ $set->items_count }} item{{ $set->items_count !== 1 ? 's' : '' }}
                     </td>
                     <td class="px-5 py-3.5">
-                        <code class="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded select-all">@{{include('faq::partials.faq-set', ['faqSetId' => {{ $set->id }}])}}</code>
+                        <code class="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded select-all">@{{include('contensio-faq::partials.faq-set', ['faqSetId' => {{ $set->id }}])}}</code>
                     </td>
                     <td class="px-5 py-3.5">
                         <div class="flex items-center justify-end gap-2">
-                            <a href="{{ route('faq.edit', $set->id) }}"
+                            <a href="{{ route('contensio-faq.edit', $set->id) }}"
                                class="text-gray-400 hover:text-ember-600 transition-colors" title="Edit">
                                 <i class="bi bi-pencil text-base"></i>
                             </a>
-                            <form method="POST" action="{{ route('faq.destroy', $set->id) }}"
+                            <form method="POST" action="{{ route('contensio-faq.destroy', $set->id) }}"
                                   onsubmit="return confirm('Delete this FAQ set and all its items?')">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-gray-400 hover:text-red-600 transition-colors" title="Delete">

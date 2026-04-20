@@ -19,7 +19,7 @@
      }">
 
     <div class="flex items-center gap-3 mb-6">
-        <a href="{{ route('faq.index') }}" class="text-gray-400 hover:text-gray-600 transition-colors">
+        <a href="{{ route('contensio-faq.index') }}" class="text-gray-400 hover:text-gray-600 transition-colors">
             <i class="bi bi-arrow-left text-lg"></i>
         </a>
         <h1 class="text-2xl font-bold text-gray-900">
@@ -36,7 +36,7 @@
     @endif
 
     <form method="POST"
-          action="{{ $faqSet ? route('faq.update', $faqSet->id) : route('faq.store') }}"
+          action="{{ $faqSet ? route('contensio-faq.update', $faqSet->id) : route('contensio-faq.store') }}"
           class="space-y-6">
         @csrf
         @if($faqSet) @method('PUT') @endif
@@ -125,7 +125,7 @@
         </div>
 
         <div class="flex items-center justify-between">
-            <a href="{{ route('faq.index') }}" class="text-sm text-gray-500 hover:text-gray-700">Cancel</a>
+            <a href="{{ route('contensio-faq.index') }}" class="text-sm text-gray-500 hover:text-gray-700">Cancel</a>
             <button type="submit"
                     class="bg-ember-500 hover:bg-ember-600 text-white font-semibold px-6 py-2.5 rounded-lg transition-colors">
                 {{ $faqSet ? 'Save changes' : 'Create FAQ set' }}

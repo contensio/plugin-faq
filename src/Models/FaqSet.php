@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FAQ Manager — Contensio plugin.
+ * FAQ Manager - Contensio plugin.
  * https://contensio.com
  *
  * @copyright   Copyright (c) 2026 Iosif Gabriel Chimilevschi
@@ -10,37 +10,50 @@
 
 namespace Contensio\Faq\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Contensio\Models\PluginEntry;
 use Illuminate\Support\Str;
 
-class FaqSet extends Model
+/**
+ * An FAQ group stored in contensio_plugin_entries (type = 'group').
+ *
+ * Column mapping:
+ *   title      → title
+ *   slug       → slug
+ *   content    → description
+ *   sort_order → sort_order
+ */
+class FaqSet extends PluginEntry
 {
-    protected $table = 'faq_sets';
+    const PLUGIN = 'contensio/plugin-faq';
 
-    protected $fillable = [
-        'title',
-        'slug',
-        'description',
-        'sort_order',
+    protected $attributes = [
+        'plugin' => 'contensio/plugin-faq',
+        'type'   => 'group',
+        'status' => 'active',
     ];
 
-    protected $casts = [
-        'sort_order' => 'integer',
-    ];
+    protected static function booted(): void
+    {
+        static::addGlobalScope('faq-set', fn ($q) => $q
+            ->where('plugin', 'contensio/plugin-faq')
+            ->where('type', 'group')
+        );
+    }
 
-    // ── Relationships ─────────────────────────────────────────────────────────
+    /* ── Column mapping ────────────────────────────────────────────────── */
+
+    public function getDescriptionAttribute(): ?string { return $this->content; }
+    public function setDescriptionAttribute(?string $v): void { $this->attributes['content'] = $v; }
+
+    /* ── Relationships ─────────────────────────────────────────────────── */
 
     public function items()
     {
-        return $this->hasMany(FaqItem::class)->orderBy('sort_order');
+        return $this->hasMany(FaqItem::class, 'parent_id')->orderBy('sort_order');
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
+    /* ── Helpers ───────────────────────────────────────────────────────── */
 
-    /**
-     * Generate a unique slug from a title.
-     * Appends a numeric suffix if the slug is already taken.
-     */
     public static function generateSlug(string $title, ?int $exceptId = null): string
     {
         $base = Str::slug($title);
